@@ -1,15 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { motion, useMotionValue, useSpring } from "framer-motion";
+import { motion, useMotionValue } from "framer-motion";
 
 export default function CustomCursor() {
   const [enabled, setEnabled] = useState(false);
   const [isHovering, setIsHovering] = useState(false);
   const cursorX = useMotionValue(-100);
   const cursorY = useMotionValue(-100);
-  const x = useSpring(cursorX, { stiffness: 800, damping: 35, mass: 0.5 });
-  const y = useSpring(cursorY, { stiffness: 800, damping: 35, mass: 0.5 });
 
   useEffect(() => {
     const mq = window.matchMedia("(hover: hover) and (pointer: fine)");
@@ -17,8 +15,8 @@ export default function CustomCursor() {
     setEnabled(true);
 
     const updateMousePosition = (e: MouseEvent) => {
-      cursorX.set(e.clientX - 16);
-      cursorY.set(e.clientY - 16);
+      cursorX.set(e.clientX);
+      cursorY.set(e.clientY);
     };
 
     const handleMouseOver = (e: MouseEvent) => {
@@ -46,12 +44,12 @@ export default function CustomCursor() {
 
   return (
     <motion.div
-      className="fixed top-0 left-0 w-8 h-8 pointer-events-none z-[9999] mix-blend-difference"
-      style={{ x, y }}
-      animate={{ scale: isHovering ? 2 : 1 }}
-      transition={{ type: "spring", stiffness: 500, damping: 30 }}
+      className="fixed top-0 left-0 w-4 h-4 pointer-events-none z-[9999] mix-blend-difference"
+      style={{ x: cursorX, y: cursorY, originX: 0, originY: 0 }}
+      animate={{ scale: isHovering ? 1.35 : 1 }}
+      transition={{ duration: 0.12, ease: "easeOut" }}
     >
-      {/* Pixelated Cursor Shape */}
+      {/* Pixelated Cursor Shape (tip anchored at 0,0) */}
       <div 
         className="w-full h-full bg-white"
         style={{
