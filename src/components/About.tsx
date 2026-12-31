@@ -24,11 +24,8 @@ export default function About() {
           transition={{ duration: 0.3 }}
           className="font-semibold leading-[1.3] text-[clamp(20px,3vw,36px)] text-sec/90 space-y-6"
         >
-          <p>
-            <span className="text-sec opacity-100">{aboutContent.lead}</span>
-          </p>
-          {aboutContent.paragraphs.map((text) => (
-            <p key={text} className="opacity-70">
+          {aboutContent.paragraphs.map((text, idx) => (
+            <p key={text} className={idx === 0 ? "text-sec opacity-100" : "opacity-70"}>
               {text}
             </p>
           ))}

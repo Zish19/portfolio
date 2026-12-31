@@ -31,7 +31,6 @@ export const heroContent = {
 
 export const aboutContent = {
   heading: "Who am I?",
-  lead: "I am a 2nd-year Computer Science (AI/ML) student at KIET and a BS Data Science student at IIT Madras.",
   paragraphs: [
     "I build AI applications including RAG pipelines, LLM-powered apps, and neural network reimplementations from first principles, alongside backend and systems projects in Python and C++20.",
     "I also contribute to large open-source projects, including the D language compiler (dlang/dmd) and Microsoft Windows Terminal, with 13 merged pull requests across 7 external open-source projects.",
