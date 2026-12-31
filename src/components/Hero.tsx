@@ -42,20 +42,20 @@ function Particles() {
 
 export default function Hero() {
   return (
-    <section className="relative min-h-screen flex flex-col items-center justify-center pt-20 pb-10 overflow-hidden">
+    <section className="relative min-h-[68vh] md:min-h-[72vh] flex flex-col items-center justify-center pt-24 pb-12 overflow-hidden">
       <Particles />
       <VoxelCharacter />
 
       {/* Title */}
-      <div className="w-full max-w-7xl mx-auto px-6 z-10 text-center flex flex-col items-center pointer-events-none">
+      <div className="w-full max-w-6xl mx-auto px-6 z-10 text-center flex flex-col items-center pointer-events-none">
         <motion.h1
-          initial={{ y: 18 }}
+          initial={{ y: 14 }}
           animate={{ y: 0 }}
           transition={{ duration: 0.35, ease: "easeOut" }}
-          className="font-sans font-semibold tracking-tight leading-[1] text-balance flex flex-col mix-blend-difference"
+          className="font-sans font-semibold tracking-tight leading-[1.08] text-balance flex flex-col items-center mix-blend-difference"
         >
-          <span className="text-[clamp(30px,5vw,80px)] block text-white">{heroContent.headlineTop}</span>{" "}
-          <span className="text-[clamp(35px,7vw,120px)] block font-display font-normal uppercase mt-[-10px] text-red">
+          <span className="text-[clamp(22px,2.8vw,38px)] block text-white">{heroContent.headlineTop}</span>{" "}
+          <span className="text-[clamp(30px,4.4vw,64px)] block font-display font-normal uppercase mt-1 text-red">
             {heroContent.headlineBottom}
           </span>
         </motion.h1>
@@ -63,14 +63,14 @@ export default function Hero() {
 
       {/* Background Glow Elements (radial gradients avoid heavy CSS blur filters) */}
       <div
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80vw] h-[80vw] max-w-[800px] max-h-[800px] rounded-full -z-10 pointer-events-none"
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[70vw] h-[70vw] max-w-[640px] max-h-[640px] rounded-full -z-10 pointer-events-none"
         style={{
           background:
             "radial-gradient(circle, rgba(216,106,96,0.08) 0%, rgba(216,106,96,0) 70%)",
         }}
       />
       <div
-        className="absolute top-1/3 right-1/4 w-[40vw] h-[40vw] max-w-[400px] max-h-[400px] rounded-full -z-10 pointer-events-none"
+        className="absolute top-1/3 right-1/4 w-[35vw] h-[35vw] max-w-[360px] max-h-[360px] rounded-full -z-10 pointer-events-none"
         style={{
           background:
             "radial-gradient(circle, rgba(58,159,167,0.14) 0%, rgba(58,159,167,0) 70%)",

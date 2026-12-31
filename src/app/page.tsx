@@ -12,13 +12,13 @@ export default function Home() {
   return (
     <main className="min-h-screen bg-pri text-sec selection:bg-red selection:text-white">
       {/* Navbar overlay (Header) */}
-      <header className="fixed top-0 left-0 right-0 z-50 mix-blend-difference p-6 flex justify-between items-center pointer-events-none">
-        <div className="font-display text-2xl tracking-widest uppercase">{siteMeta.brand}</div>
+      <header className="fixed top-0 left-0 right-0 z-50 mix-blend-difference px-6 py-4 flex justify-between items-center pointer-events-none">
+        <div className="font-display text-xl tracking-widest uppercase">{siteMeta.brand}</div>
         <a
           href={contact.resumeUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="pointer-events-auto text-xs font-bold uppercase tracking-widest px-4 py-2 rounded-full border border-white/60 text-white hover:bg-white hover:text-black transition-colors"
+          className="pointer-events-auto text-[11px] font-bold uppercase tracking-widest px-3.5 py-1.5 rounded-full border border-white/60 text-white hover:bg-white hover:text-black transition-colors"
         >
           Resume
         </a>

@@ -5,72 +5,70 @@ import { aboutContent, education } from "@/data/portfolio";
 
 export default function About() {
   return (
-    <section className="relative w-full max-w-7xl mx-auto px-6 mt-20 mb-30 md:mt-28 xl:mt-36 xl:mb-64 z-10">
-      <motion.p 
-        initial={{ opacity: 0, x: -16 }}
+    <section className="relative w-full max-w-6xl mx-auto px-6 py-12 md:py-16 border-t border-sec/10 z-10">
+      <motion.p
+        initial={{ opacity: 0, x: -12 }}
         whileInView={{ opacity: 1, x: 0 }}
         viewport={{ once: true, amount: "some" }}
         transition={{ duration: 0.25 }}
-        className="text-red uppercase font-bold tracking-wide mb-8 text-sm"
+        className="text-red uppercase font-bold tracking-[0.16em] mb-6 text-xs"
       >
         {aboutContent.heading}
       </motion.p>
-      
-      <div className="relative w-full lg:w-4/5">
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }}
+
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: "some" }}
           transition={{ duration: 0.3 }}
-          className="font-semibold leading-[1.3] text-[clamp(20px,3vw,36px)] text-sec/90 space-y-6"
+          className="lg:col-span-7 text-base md:text-lg leading-relaxed text-sec/90 font-medium space-y-4"
         >
           {aboutContent.paragraphs.map((text, idx) => (
-            <p key={text} className={idx === 0 ? "text-sec opacity-100" : "opacity-70"}>
+            <p key={text} className={idx === 0 ? "text-sec" : "text-sec/75"}>
               {text}
             </p>
           ))}
         </motion.div>
 
-        <motion.div 
-          initial={{ opacity: 0, y: 16 }}
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: "some" }}
           transition={{ duration: 0.3, delay: 0.05 }}
-          className="mt-12 flex flex-wrap gap-12"
+          className="lg:col-span-5 rounded-xl border border-sec/15 p-5 md:p-6 space-y-5"
         >
           {aboutContent.infoItems.map((item) => (
-            <div key={item.label} className="flex flex-col gap-2 max-w-2xl">
-              <span className="text-sec/50 text-xs uppercase tracking-widest font-bold">
+            <div key={item.label} className="flex flex-col gap-1">
+              <span className="text-sec/50 text-[11px] uppercase tracking-widest font-bold">
                 {item.label}
               </span>
               <span className="sr-only">: </span>
-              <span className="text-2xl font-medium text-sec">{item.value}</span>
+              <span className="text-base font-semibold text-sec">
+                {item.value}
+              </span>
             </div>
           ))}
-        </motion.div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: "some" }}
-          transition={{ duration: 0.3, delay: 0.08 }}
-          className="mt-12 pt-8 border-t border-sec/20"
-        >
-          <p className="text-sec/50 text-xs uppercase tracking-widest font-bold mb-6">
-            Education
-          </p>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {education.map((edu) => (
-              <div key={edu.degree} className="flex flex-col gap-1">
-                <span className="text-lg font-bold text-sec">{edu.degree}</span>
-                <span className="text-sec/70 text-sm font-medium">
-                  {edu.institution}
-                </span>
-                <span className="text-red text-xs font-bold uppercase tracking-widest mt-1">
-                  {edu.period}
-                </span>
-              </div>
-            ))}
+          <div className="pt-4 border-t border-sec/15">
+            <p className="text-sec/50 text-[11px] uppercase tracking-widest font-bold mb-3">
+              Education
+            </p>
+            <div className="space-y-4">
+              {education.map((edu) => (
+                <div key={edu.degree} className="flex flex-col gap-0.5">
+                  <span className="text-sm font-bold text-sec leading-snug">
+                    {edu.degree}
+                  </span>
+                  <span className="text-sec/70 text-xs font-medium">
+                    {edu.institution}
+                  </span>
+                  <span className="text-red text-[11px] font-bold uppercase tracking-widest mt-0.5">
+                    {edu.period}
+                  </span>
+                </div>
+              ))}
+            </div>
           </div>
         </motion.div>
       </div>
