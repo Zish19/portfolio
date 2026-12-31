@@ -27,36 +27,6 @@ export const socialLinks = [
 export const heroContent = {
   headlineTop: "I build AI systems",
   headlineBottom: "and contribute to compilers.",
-  cards: [
-    {
-      id: "backend",
-      title: "Backend",
-      color: "bg-red",
-      code: "SHIV-01",
-      skills: ["Node.js", "FastAPI", "PostgreSQL", "AWS"],
-    },
-    {
-      id: "fullstack",
-      title: "Full Stack",
-      color: "bg-cream",
-      code: "SHIV-02",
-      skills: ["React", "Next.js", "TypeScript", "Tailwind CSS"],
-    },
-    {
-      id: "aiml",
-      title: "AI / ML",
-      color: "bg-blue",
-      code: "SHIV-03",
-      skills: ["RAG", "LangChain", "FAISS", "Python"],
-    },
-    {
-      id: "opensource",
-      title: "Open Source",
-      color: "bg-teal",
-      code: "SHIV-04",
-      skills: ["D", "C++", "Git", "Compilers"],
-    },
-  ],
 };
 
 export const aboutContent = {
