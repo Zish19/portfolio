@@ -1,42 +1,17 @@
 "use client";
 
 import { motion } from "framer-motion";
-
-const skillCategories = [
-  {
-    title: "Languages",
-    skills: ["C++", "Python", "JavaScript", "TypeScript", "C", "Hindi", "Japanese", "English"]
-  },
-  {
-    title: "Frontend",
-    skills: ["React", "Next.js", "TailwindCSS", "Zustand", "GraphQL", "SSR/SSG"]
-  },
-  {
-    title: "Backend & Systems",
-    skills: ["Node.js", "FastAPI", "Flask", "REST APIs", "Sockets", "Multithreading", "Microservices"]
-  },
-  {
-    title: "AI / ML",
-    skills: ["PyTorch", "TensorFlow", "LangChain", "LLMs", "Prompt Engineering"]
-  },
-  {
-    title: "DevOps & Cloud",
-    skills: ["Docker", "AWS", "Azure", "GCP", "Git", "Agile/Scrum", "CI/CD", "GitHub Actions"]
-  },
-  {
-    title: "Databases",
-    skills: ["MongoDB", "PostgreSQL", "SQL"]
-  }
-];
+import { skillCategories, spokenLanguages } from "@/data/portfolio";
 
 export default function Skills() {
   return (
     <section className="relative w-full mx-auto px-6 mb-30 xl:mb-64 overflow-hidden py-20 bg-sec text-pri">
       <div className="max-w-7xl mx-auto">
         <motion.p 
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          viewport={{ once: true, amount: "some" }}
+          transition={{ duration: 0.25 }}
           className="text-red uppercase font-bold tracking-wide mb-12 text-sm"
         >
           Tech Stack & Capabilities
@@ -46,10 +21,10 @@ export default function Skills() {
           {skillCategories.map((category, idx) => (
             <motion.div 
               key={category.title}
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: idx * 0.1 }}
+              viewport={{ once: true, amount: "some" }}
+              transition={{ duration: 0.25, delay: Math.min(idx * 0.03, 0.15) }}
               className="flex flex-col"
             >
               <h3 className="text-xl font-bold mb-6 pb-4 border-b-2 border-pri/10">
@@ -68,6 +43,19 @@ export default function Skills() {
             </motion.div>
           ))}
         </div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: "some" }}
+          transition={{ duration: 0.25, delay: 0.05 }}
+          className="mt-12 pt-8 border-t border-pri/10 text-sm text-pri/80 font-medium"
+        >
+          <span className="font-bold uppercase tracking-widest text-xs text-pri/60 mr-3">
+            Spoken Languages
+          </span>
+          {spokenLanguages.join(", ")}
+        </motion.div>
       </div>
     </section>
   );

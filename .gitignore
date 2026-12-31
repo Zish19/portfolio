@@ -3,7 +3,7 @@
 # dependencies
 /node_modules
 /.pnp
-.pnp.js
+.pnp.*
 .yarn/install-state.gz
 
 # testing
@@ -18,19 +18,38 @@
 
 # misc
 .DS_Store
+Thumbs.db
+desktop.ini
 *.pem
 
 # debug
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+.pnpm-debug.log*
 
 # local env files
+.env
 .env*.local
+!.env.example
 
 # vercel
 .vercel
 
+# caches & editors
+.turbo/
+.eslintcache
+.vscode/
+.idea/
+*.swp
+*.swo
+*.tmp
+*.bak
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local pdfs
+Profile.pdf
+Resume_Shivam.pdf

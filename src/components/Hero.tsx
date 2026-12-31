@@ -1,72 +1,52 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { motion } from "framer-motion";
 import { Code2, Server, BrainCircuit, GitBranch } from "lucide-react";
-import { useState, useEffect } from "react";
-import VoxelCharacter from "./VoxelCharacter";
+import { useState } from "react";
+import { heroContent } from "@/data/portfolio";
 
-const cards = [
-  {
-    title: "Backend",
-    color: "bg-red",
-    icon: <Server className="w-10 h-10 lg:w-14 lg:h-14 text-pri" />,
-    code: "SHIV-01",
-    skills: ["Node.js", "FastAPI", "PostgreSQL", "AWS"]
-  },
-  {
-    title: "Full Stack",
-    color: "bg-cream",
-    icon: <Code2 className="w-10 h-10 lg:w-14 lg:h-14 text-pri" />,
-    code: "SHIV-02",
-    skills: ["React", "Next.js", "TypeScript", "Tailwind"]
-  },
-  {
-    title: "AI / ML",
-    color: "bg-blue",
-    icon: <BrainCircuit className="w-10 h-10 lg:w-14 lg:h-14 text-pri" />,
-    code: "SHIV-03",
-    skills: ["PyTorch", "LLMs", "LangChain", "Python"]
-  },
-  {
-    title: "Open Source",
-    color: "bg-teal",
-    icon: <GitBranch className="w-10 h-10 lg:w-14 lg:h-14 text-pri" />,
-    code: "SHIV-04",
-    skills: ["Git", "C++", "Systems", "Security"]
-  },
-];
+const VoxelCharacter = dynamic(() => import("./VoxelCharacter"), {
+  ssr: false,
+  loading: () => null,
+});
 
-// Particle effect background
+const cardIcons: Record<string, JSX.Element> = {
+  backend: <Server className="w-10 h-10 lg:w-14 lg:h-14 text-pri" />,
+  fullstack: <Code2 className="w-10 h-10 lg:w-14 lg:h-14 text-pri" />,
+  aiml: <BrainCircuit className="w-10 h-10 lg:w-14 lg:h-14 text-pri" />,
+  opensource: <GitBranch className="w-10 h-10 lg:w-14 lg:h-14 text-pri" />,
+};
+
+const cards = heroContent.cards.map((card) => ({
+  ...card,
+  icon: cardIcons[card.id],
+}));
+
+// Deterministic CSS-animated particles (no hydration mismatch or JS loops)
+const PARTICLES = Array.from({ length: 24 }, (_, i) => ({
+  id: i,
+  x: (i * 37 + 13) % 100,
+  y: (i * 53 + 17) % 100,
+  size: (i % 4) + 1.5,
+  duration: 8 + (i % 7) * 1.4,
+  delay: -(i * 0.7),
+}));
+
 function Particles() {
-  const [particles, setParticles] = useState<{id: number, x: number, y: number, size: number, duration: number}[]>([]);
-
-  useEffect(() => {
-    const arr = Array.from({ length: 50 }).map((_, i) => ({
-      id: i,
-      x: Math.random() * 100,
-      y: Math.random() * 100,
-      size: Math.random() * 4 + 1,
-      duration: Math.random() * 10 + 5
-    }));
-    setParticles(arr);
-  }, []);
-
   return (
-    <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none opacity-30">
-      {particles.map((p) => (
-        <motion.div
+    <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none opacity-25">
+      {PARTICLES.map((p) => (
+        <div
           key={p.id}
-          className="absolute rounded-full bg-white mix-blend-overlay"
-          style={{ width: p.size, height: p.size, left: `${p.x}%`, top: `${p.y}%` }}
-          animate={{
-            y: ["0%", "-100%"],
-            opacity: [0, 1, 0]
-          }}
-          transition={{
-            duration: p.duration,
-            repeat: Infinity,
-            ease: "linear",
-            delay: Math.random() * 5
+          className="absolute rounded-full bg-white particle-dot"
+          style={{
+            width: p.size,
+            height: p.size,
+            left: `${p.x}%`,
+            top: `${p.y}%`,
+            animationDuration: `${p.duration}s`,
+            animationDelay: `${p.delay}s`,
           }}
         />
       ))}
@@ -83,14 +63,14 @@ export default function Hero() {
       {/* Title */}
       <div className="w-full max-w-7xl mx-auto px-6 z-10 text-center flex flex-col items-center pointer-events-none">
         <motion.h1
-          initial={{ opacity: 0, y: 50 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
+          initial={{ y: 18 }}
+          animate={{ y: 0 }}
+          transition={{ duration: 0.35, ease: "easeOut" }}
           className="font-sans font-semibold tracking-tight leading-[1] text-balance flex flex-col mix-blend-difference"
         >
-          <span className="text-[clamp(30px,5vw,80px)] block text-white">I build the future</span>
+          <span className="text-[clamp(30px,5vw,80px)] block text-white">{heroContent.headlineTop}</span>{" "}
           <span className="text-[clamp(35px,7vw,120px)] block font-display font-normal uppercase mt-[-10px] text-red">
-            of software systems
+            {heroContent.headlineBottom}
           </span>
         </motion.h1>
       </div>
@@ -98,13 +78,25 @@ export default function Hero() {
       {/* Floating Cards */}
       <div className="mt-12 z-20 grid grid-cols-2 sm:flex sm:flex-row gap-4 px-4 perspective-[1000px]">
         {cards.map((card, i) => (
-          <FlipCard key={i} card={card} idx={i} />
+          <FlipCard key={card.id} card={card} idx={i} />
         ))}
       </div>
 
-      {/* Background Glow Elements */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80vw] h-[80vw] max-w-[800px] max-h-[800px] bg-red/5 rounded-full blur-[120px] -z-10 pointer-events-none" />
-      <div className="absolute top-1/3 right-1/4 w-[40vw] h-[40vw] max-w-[400px] max-h-[400px] bg-teal/10 rounded-full blur-[100px] -z-10 pointer-events-none" />
+      {/* Background Glow Elements (radial gradients avoid heavy CSS blur filters) */}
+      <div
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80vw] h-[80vw] max-w-[800px] max-h-[800px] rounded-full -z-10 pointer-events-none"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(216,106,96,0.08) 0%, rgba(216,106,96,0) 70%)",
+        }}
+      />
+      <div
+        className="absolute top-1/3 right-1/4 w-[40vw] h-[40vw] max-w-[400px] max-h-[400px] rounded-full -z-10 pointer-events-none"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(58,159,167,0.14) 0%, rgba(58,159,167,0) 70%)",
+        }}
+      />
     </section>
   );
 }
@@ -114,9 +106,9 @@ function FlipCard({ card, idx }: { card: typeof cards[0], idx: number }) {
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 40 }}
+      initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.8, delay: 0.2 + idx * 0.1, ease: "easeOut" }}
+      transition={{ duration: 0.3, delay: idx * 0.04, ease: "easeOut" }}
       className="relative h-[160px] w-full sm:h-[184px] sm:w-[132px] lg:h-[220px] lg:w-[154px] xl:h-[246px] xl:w-[178px] cursor-pointer hover-trigger"
       onMouseEnter={() => setIsFlipped(true)}
       onMouseLeave={() => setIsFlipped(false)}
@@ -125,7 +117,7 @@ function FlipCard({ card, idx }: { card: typeof cards[0], idx: number }) {
       <motion.div
         className="w-full h-full relative preserve-3d"
         animate={{ rotateY: isFlipped ? 180 : 0 }}
-        transition={{ duration: 0.6, type: "spring", stiffness: 260, damping: 20 }}
+        transition={{ duration: 0.45, type: "spring", stiffness: 280, damping: 22 }}
         style={{ transformStyle: "preserve-3d" }}
       >
         {/* Front */}

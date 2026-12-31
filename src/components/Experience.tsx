@@ -3,41 +3,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Plus, Minus } from "lucide-react";
-
-const experiences = [
-  {
-    id: "01",
-    title: "Vice President Of Technology",
-    company: "DoorDripp Pvt Ltd",
-    date: "Feb 2026 to Jun 2026",
-    description: "After serving as an AI and Frontend Engineer, I was rapidly promoted to Vice President of Technology. In this leadership role, I took complete ownership of the company's AI systems and frontend architecture. I directed the engineering workflows, established technical roadmaps, and led product strategy across all internal and external platforms to ensure massive scalability. One of my proudest achievements was shipping complex, LLM-powered ordering features directly to production. I orchestrated this across three core user flows using a cutting-edge stack of React, Next.js, TypeScript, REST, and GraphQL APIs. By utilizing server-side rendering, our team significantly improved overall user retention and application performance.",
-    color: "text-red"
-  },
-  {
-    id: "02",
-    title: "AI and Frontend Engineer",
-    company: "DoorDripp Pvt Ltd",
-    date: "Feb 2026 to May 2026",
-    description: "As an AI and Frontend Engineer, I focused intensely on system reliability and state management. I achieved over 90% test coverage across 12 critical UI components by introducing rigorous Jest and React Testing Library standards, alongside strict CI/CD test gates. This dramatically cut down our weekly regression incidents. Additionally, I eliminated 40% of our state-consistency bugs by executing a massive migration to Zustand for global state management, implementing optimistic UI updates for a flawless user experience. On the backend, I designed and deployed a highly scalable, microservices-oriented Node.js and PostgreSQL architecture hosted on AWS using Docker, providing a rock-solid foundation for concurrent user sessions.",
-    color: "text-blue"
-  },
-  {
-    id: "03",
-    title: "Core Member",
-    company: "FOSSC",
-    date: "Dec 2025 to Present",
-    description: "As an active open source contributor and core member of FOSSC, I engage heavily with the global developer community. My work involves collaborating on large-scale projects, reviewing pull requests, and developing improvements to critical software ecosystems. I consistently contribute bug fixes, performance improvements, and new features to widely used developer tools to push the boundaries of open source software.",
-    color: "text-teal"
-  },
-  {
-    id: "04",
-    title: "Technical Volunteer",
-    company: "TEDxKIET",
-    date: "Oct 2025 to Mar 2026",
-    description: "I volunteered for organizing large-scale TEDx events, collaborating tightly with a cross-functional team of organizers and speakers. I was heavily involved in managing complex logistics, technical workflows, and digital infrastructure to ensure a smooth, professional experience for both the attendees and the distinguished speakers.",
-    color: "text-cream"
-  }
-];
+import { experiences } from "@/data/portfolio";
 
 export default function Experience() {
   const [openId, setOpenId] = useState<string | null>("01");
@@ -48,21 +14,22 @@ export default function Experience() {
         {/* Left col */}
         <div className="lg:w-1/3">
           <motion.p 
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+            viewport={{ once: true, amount: "some" }}
+            transition={{ duration: 0.25 }}
             className="text-red uppercase font-bold tracking-wide mb-4 text-sm"
           >
             Experience
           </motion.p>
           <motion.h2 
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
+            viewport={{ once: true, amount: "some" }}
+            transition={{ duration: 0.25, delay: 0.04 }}
             className="text-[clamp(32px,4vw,56px)] font-bold leading-none mb-6"
           >
-            Career & <br/> Leadership
+            Career & Leadership
           </motion.h2>
         </div>
 
@@ -72,10 +39,10 @@ export default function Experience() {
             const isOpen = openId === exp.id;
             return (
               <motion.div 
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.1 * idx }}
+                viewport={{ once: true, amount: "some" }}
+                transition={{ duration: 0.25, delay: Math.min(0.03 * idx, 0.12) }}
                 key={exp.id} 
                 className="border-b border-sec/20 py-6 lg:py-8"
               >
@@ -104,12 +71,20 @@ export default function Experience() {
                       initial={{ height: 0, opacity: 0 }}
                       animate={{ height: "auto", opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.4, ease: "easeInOut" }}
+                      transition={{ duration: 0.25, ease: "easeInOut" }}
                       className="overflow-hidden"
                     >
-                      <p className="pt-6 pb-2 text-[15px] lg:text-[17px] leading-relaxed font-medium text-sec/80 pl-12 lg:pl-16 max-w-[75ch]">
-                        {exp.description}
-                      </p>
+                      {exp.bullets ? (
+                        <ul className="pt-6 pb-2 text-[15px] lg:text-[17px] leading-relaxed font-medium text-sec/80 pl-12 lg:pl-16 max-w-[75ch] list-disc list-inside space-y-2">
+                          {exp.bullets.map((bullet) => (
+                            <li key={bullet}>{bullet}</li>
+                          ))}
+                        </ul>
+                      ) : (
+                        <p className="pt-6 pb-2 text-[15px] lg:text-[17px] leading-relaxed font-medium text-sec/80 pl-12 lg:pl-16 max-w-[75ch]">
+                          {exp.description}
+                        </p>
+                      )}
                     </motion.div>
                   )}
                 </AnimatePresence>
