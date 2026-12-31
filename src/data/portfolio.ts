@@ -32,8 +32,7 @@ export const heroContent = {
 export const aboutContent = {
   heading: "Who am I?",
   paragraphs: [
-    "I build AI applications including RAG pipelines, LLM-powered apps, and neural network reimplementations from first principles, alongside backend and systems projects in Python and C++20.",
-    "I also contribute to large open-source projects, including the D language compiler (dlang/dmd) and Microsoft Windows Terminal, with 13 merged pull requests across 7 external open-source projects.",
+    "I build RAG pipelines, LLM-powered apps, and neural network reimplementations from first principles, alongside backend and systems tools in Python and C++20.",
   ],
   infoItems: [
     {
@@ -84,7 +83,7 @@ export const experiences: ExperienceItem[] = [
     company: "FOSSC",
     date: "Dec 2025 - Present",
     description:
-      "Active open-source contributor and core member of FOSSC. I collaborate with developers on open-source projects, review pull requests, and contribute bug fixes and improvements across developer tools.",
+      "Collaborate with developers, review pull requests, and contribute bug fixes across developer tools.",
     color: "text-teal",
   },
   {
@@ -93,7 +92,7 @@ export const experiences: ExperienceItem[] = [
     company: "TEDxKIET",
     date: "Oct 2025 - Mar 2026",
     description:
-      "Volunteered with a cross-functional team of organizers and speakers for TEDxKIET events, supporting event logistics, technical workflows, and digital infrastructure for attendees and speakers.",
+      "Supported event logistics, technical workflows, and digital infrastructure with a cross-functional team of organizers and speakers.",
     color: "text-cream",
   },
   {
@@ -102,7 +101,7 @@ export const experiences: ExperienceItem[] = [
     company: "KIET Student Bootcamp",
     date: "Aug 2026",
     description:
-      "Speaker at \"From Fork to Feature: An Introduction to Open Source\" student bootcamp, KIET. Led sessions on GitHub workflows, pull requests, and open-source programs (GSoC, LFX, Outreachy) for second-year students.",
+      "Led \"From Fork to Feature: An Introduction to Open Source\" covering GitHub workflows, pull requests, and programs (GSoC, LFX, Outreachy) for second-year students.",
     color: "text-blue",
   },
 ];
@@ -132,7 +131,7 @@ export const openSourceContent: {
   alsoMerged: { label: string; detail: string; link: string }[];
 } = {
   heading: "Open Source Contributions",
-  headlineStat: "13 merged pull requests across 7 external open-source projects",
+  headlineStat: "13 merged pull requests across 7 external projects",
   featured: [
     {
       repo: "dlang/dmd",
@@ -182,7 +181,7 @@ export const openSourceContent: {
     {
       repo: "microsoft/terminal",
       meta: "C++ / PR #20360 / 100k+ stars",
-      desc: "Fixed an integer overflow in custom shader time calculation within BackendD3D. Credited in the Windows Terminal v1.26.2734.0 release notes.",
+      desc: "Fixed an integer overflow in custom shader time calculation within BackendD3D.",
       link: "https://github.com/microsoft/terminal/pull/20360",
       cta: "View Pull Request",
       secondaryLink: {
@@ -241,7 +240,7 @@ export const projects: ProjectItem[] = [
   {
     title: "Voice-RAG (Hindi/English)",
     category: "Python / AI Engineering",
-    desc: "Voice-driven cross-lingual RAG over MSMARCO-XI with citation-backed answers and evidence gating (0.35 threshold). Hot path: 98.96 ms P50 (Whisper STT excluded; 120.30 ms P99).",
+    desc: "Cross-lingual QA over MSMARCO-XI with citations and evidence gating (0.35 threshold). Hot path: 98.96 ms P50 (Whisper excluded; 120.30 ms P99).",
     link: "https://github.com/Zish19/Voice-enabled-RAG",
     stack: [
       "Python",
@@ -266,7 +265,7 @@ export const projects: ProjectItem[] = [
   {
     title: "FaceID Chain: Verified Content Pipeline",
     category: "Python / Computer Vision + Blockchain",
-    desc: "Face matching pipeline that anchors cryptographic match hashes on-chain (Hardhat or Sepolia) to detect tampering without storing raw biometrics.",
+    desc: "Face matching pipeline that anchors match hashes on-chain to detect tampering without storing raw biometrics.",
     link: "https://github.com/Zish19/faceid-chain",
     stack: ["Python", "face_recognition (dlib)", "Hardhat", "Ethereum"],
     color: "bg-teal",
@@ -274,7 +273,7 @@ export const projects: ProjectItem[] = [
   {
     title: "Zish AI Workspace",
     category: "Python / AI Engineering",
-    desc: "Full-stack Llama 3.3 70B assistant (Groq) with Tavily web search, Llama 3.2 Vision, PDF chat, auth, and SQLite chat history.",
+    desc: "Full-stack Llama 3.3 70B assistant with Tavily web search, Llama 3.2 Vision, PDF chat, auth, and persistent chat history.",
     link: "https://github.com/Zish19/zish-ai-workspace",
     liveDemo: "https://zish-ai-workspace.vercel.app/",
     stack: [
@@ -292,7 +291,7 @@ export const projects: ProjectItem[] = [
   {
     title: "MultiThreaded HTTP Server",
     category: "C++20 / Systems Programming",
-    desc: "C++20 HTTP/1.1 server on Winsock/BSD sockets with thread pool, O(1) router, keep-alive, and LRU cache. Ryzen 7 7435HS: ~2.38M parses/s (parser microbenchmark); ~3,538 cold / ~4,798 warm req/s burst.",
+    desc: "HTTP/1.1 server on Winsock/BSD sockets with thread pool, O(1) router, keep-alive, and LRU cache. Ryzen 7 7435HS: ~2.38M parses/s (microbenchmark); ~3,538 cold / ~4,798 warm req/s burst.",
     link: "https://github.com/Zish19/MultiThreaded-HTTP-Server",
     stack: [
       "C++20",
@@ -308,7 +307,7 @@ export const projects: ProjectItem[] = [
   {
     title: "GitClone++",
     category: "C++20 / Systems Programming",
-    desc: "Dependency-free C++20 Git-like VCS with SHA-1 object storage, staging index, branches (detached HEAD), safe checkout, and 3-way status.",
+    desc: "Dependency-free Git-like VCS with SHA-1 object storage, staging index, branches (detached HEAD), safe checkout, and 3-way status.",
     link: "https://github.com/Zish19/git-clone",
     stack: ["C++20", "CMake"],
     color: "bg-blue",
@@ -316,7 +315,7 @@ export const projects: ProjectItem[] = [
   {
     title: "Passwordless Schnorr Auth",
     category: "Python / Backend Security",
-    desc: "Challenge-response auth on the Schnorr identification protocol (secp256k1), with atomic Redis/Lua challenges, strict CORS, user-enumeration protection, and pytest coverage.",
+    desc: "Challenge-response identification protocol with atomic one-time challenges, strict CORS, user-enumeration protection, and tests.",
     link: "https://github.com/Zish19/Auth-project",
     stack: [
       "Python",
