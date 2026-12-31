@@ -241,7 +241,7 @@ export const projects: ProjectItem[] = [
   {
     title: "Voice-RAG (Hindi/English)",
     category: "Python / AI Engineering",
-    desc: "Built a voice-driven, cross-lingual RAG engine over the MSMARCO-XI corpus that returns citation-backed answers. On the reference setup (Whisper speech-to-text excluded), the hot path measured 98.96 ms P50 (15.62 ms CPU int8-quantized ONNX embedding, 1.00 ms in-memory FAISS search, 81.33 ms Llama 3.1 8B generation via Groq; 120.30 ms P99). A retrieval-confidence gate (threshold 0.35) and a groundedness check refuse to answer when evidence is weak.",
+    desc: "Voice-driven cross-lingual RAG over MSMARCO-XI with citation-backed answers and evidence gating (0.35 threshold). Hot path: 98.96 ms P50 (Whisper STT excluded; 120.30 ms P99).",
     link: "https://github.com/Zish19/Voice-enabled-RAG",
     stack: [
       "Python",
@@ -258,7 +258,7 @@ export const projects: ProjectItem[] = [
   {
     title: "Perceptron Reconstructed",
     category: "Python / Machine Learning Research",
-    desc: "Rebuilt Frank Rosenblatt's original 1958 three-layer Perceptron (sensory, association, and response units) from first principles, trained with the bivalent gamma reinforcement rule. Includes an interactive SVG visualization of the network topology and a preprocessing pipeline that zero-pads and binarizes any CSV dataset (mean thresholding) for the sensory layer.",
+    desc: "Rebuilt Rosenblatt's 1958 three-layer Perceptron with the bivalent gamma reinforcement rule, an interactive SVG topology view, and automatic CSV binarization.",
     link: "https://github.com/Zish19/Perceptron-Reconstructed",
     stack: ["Python", "NumPy", "FastAPI", "React", "TypeScript", "Vite"],
     color: "bg-blue",
@@ -266,7 +266,7 @@ export const projects: ProjectItem[] = [
   {
     title: "FaceID Chain: Verified Content Pipeline",
     category: "Python / Computer Vision + Blockchain",
-    desc: "Three-stage pipeline: face embedding extraction, similarity matching against user-supplied candidate images, and on-chain anchoring of cryptographic hashes for each match. Any later image modification fails verification. Stores no raw biometric data on-chain. Runs on a local Hardhat node or the Ethereum Sepolia testnet.",
+    desc: "Face matching pipeline that anchors cryptographic match hashes on-chain (Hardhat or Sepolia) to detect tampering without storing raw biometrics.",
     link: "https://github.com/Zish19/faceid-chain",
     stack: ["Python", "face_recognition (dlib)", "Hardhat", "Ethereum"],
     color: "bg-teal",
@@ -274,7 +274,7 @@ export const projects: ProjectItem[] = [
   {
     title: "Zish AI Workspace",
     category: "Python / AI Engineering",
-    desc: "Full-stack AI assistant powered by Llama 3.3 70B via Groq, with real-time web search (Tavily), image understanding (Llama 3.2 Vision), chat over uploaded PDFs, credential-based auth, and per-user chat history in SQLite.",
+    desc: "Full-stack Llama 3.3 70B assistant (Groq) with Tavily web search, Llama 3.2 Vision, PDF chat, auth, and SQLite chat history.",
     link: "https://github.com/Zish19/zish-ai-workspace",
     liveDemo: "https://zish-ai-workspace.vercel.app/",
     stack: [
@@ -292,7 +292,7 @@ export const projects: ProjectItem[] = [
   {
     title: "MultiThreaded HTTP Server",
     category: "C++20 / Systems Programming",
-    desc: "HTTP/1.1 server built from scratch in C++20 on raw Winsock (Windows) and BSD sockets (POSIX), with a custom thread pool, O(1) router, middleware pipeline, keep-alive connections, and an LRU in-memory file cache. Microbenchmarks on an 8-core Ryzen 7 7435HS: zero-copy parser at ~2.38M parses/s (18B request, 100k iters), router dispatch at ~9.61M ops/s, and thread-pool enqueue at ~5.00M tasks/s. Static file cache 10,000-request burst: ~3,538 req/s cold and ~4,798 req/s warm. Hardened against path traversal, slowloris, and oversized payloads, with Docker (Alpine) and GitHub Actions CI on Linux and Windows.",
+    desc: "C++20 HTTP/1.1 server on Winsock/BSD sockets with thread pool, O(1) router, keep-alive, and LRU cache. Ryzen 7 7435HS: ~2.38M parses/s (parser microbenchmark); ~3,538 cold / ~4,798 warm req/s burst.",
     link: "https://github.com/Zish19/MultiThreaded-HTTP-Server",
     stack: [
       "C++20",
@@ -308,7 +308,7 @@ export const projects: ProjectItem[] = [
   {
     title: "GitClone++",
     category: "C++20 / Systems Programming",
-    desc: "Git-like version control system in C++20 with zero external dependencies: SHA-1 content-addressable object storage, blob/tree/commit serialization, staging index, branches with detached HEAD support, safe checkout that protects untracked files, and a 3-way status engine (working tree vs index vs HEAD).",
+    desc: "Dependency-free C++20 Git-like VCS with SHA-1 object storage, staging index, branches (detached HEAD), safe checkout, and 3-way status.",
     link: "https://github.com/Zish19/git-clone",
     stack: ["C++20", "CMake"],
     color: "bg-blue",
@@ -316,7 +316,7 @@ export const projects: ProjectItem[] = [
   {
     title: "Passwordless Schnorr Auth",
     category: "Python / Backend Security",
-    desc: "Passwordless challenge-response authentication built on the Schnorr identification protocol over the secp256k1 curve, proving possession of a private key without transmitting passwords. Redis-backed sessions and one-time login challenges (atomic updates via a Lua script), secure cookie defaults, strict CORS, and protection against user enumeration. Covered by a pytest suite using the FastAPI TestClient.",
+    desc: "Challenge-response auth on the Schnorr identification protocol (secp256k1), with atomic Redis/Lua challenges, strict CORS, user-enumeration protection, and pytest coverage.",
     link: "https://github.com/Zish19/Auth-project",
     stack: [
       "Python",
