@@ -30,10 +30,7 @@ export default function OpenSource() {
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
         {openSourceContent.featured.map((item, idx) => (
-          <motion.a
-            href={item.link}
-            target="_blank"
-            rel="noopener noreferrer"
+          <motion.div
             key={item.repo}
             initial={{ opacity: 0, scale: 0.98 }}
             whileInView={{ opacity: 1, scale: 1 }}
@@ -52,16 +49,59 @@ export default function OpenSource() {
                 <h3 className="text-3xl lg:text-4xl font-bold mb-6 break-words">
                   {item.repo}
                 </h3>
-                <p className="text-[15px] leading-relaxed font-medium opacity-90 max-w-lg">
-                  {item.desc}
-                </p>
+                {item.bullets ? (
+                  <ul className="space-y-2.5 text-[14px] leading-relaxed font-medium opacity-95">
+                    {item.bullets.map((b) => (
+                      <li key={b.pr} className="flex flex-col gap-0.5">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <a
+                            href={b.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="font-bold underline decoration-sec/50 hover:decoration-sec"
+                          >
+                            {b.pr}
+                          </a>
+                          {b.highlight && (
+                            <span className="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-pri/30 text-sec">
+                              {b.highlight}
+                            </span>
+                          )}
+                        </div>
+                        <span className="opacity-90">{b.text}</span>
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p className="text-[15px] leading-relaxed font-medium opacity-90 max-w-lg">
+                    {item.desc}
+                  </p>
+                )}
               </div>
-              <div className="mt-8 flex items-center gap-2 font-bold text-sm uppercase tracking-wider">
-                {item.cta}
-                <ArrowUpRight className="w-5 h-5 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
+              <div className="mt-8 flex flex-wrap items-center gap-6">
+                <a
+                  href={item.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 font-bold text-sm uppercase tracking-wider hover:underline"
+                >
+                  {item.cta}
+                  <ArrowUpRight className="w-5 h-5 transition-transform hover:translate-x-0.5 hover:-translate-y-0.5" />
+                </a>
+                {item.secondaryLink && (
+                  <a
+                    href={item.secondaryLink.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 font-bold text-sm uppercase tracking-wider px-4 py-2 rounded-full bg-sec text-pri hover:opacity-90 transition-opacity"
+                  >
+                    {item.secondaryLink.label}
+                    <ArrowUpRight className="w-4 h-4" />
+                  </a>
+                )}
               </div>
             </div>
-          </motion.a>
+          </motion.div>
         ))}
       </div>
 

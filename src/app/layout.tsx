@@ -19,7 +19,14 @@ const jersey = Jersey_20({
   adjustFontFallback: false
 });
 
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : "http://localhost:3000");
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: siteMeta.title,
   description: siteMeta.description,
   openGraph: {

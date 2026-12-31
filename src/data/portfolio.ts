@@ -64,17 +64,12 @@ export const aboutContent = {
   lead: "I am a 2nd-year Computer Science (AI/ML) student at KIET and a BS Data Science student at IIT Madras.",
   paragraphs: [
     "I build AI applications including RAG pipelines, LLM-powered apps, and neural network reimplementations from first principles, alongside backend and systems projects in Python and C++20.",
-    "I also contribute to large open-source projects, including the D language compiler (dlang/dmd) and Microsoft Windows Terminal, with 16 merged pull requests across 8+ external repositories.",
+    "I also contribute to large open-source projects, including the D language compiler (dlang/dmd) and Microsoft Windows Terminal, with 13 merged pull requests across 7 external open-source projects.",
   ],
   infoItems: [
     {
       label: "Location",
       value: "Faridabad, India",
-    },
-    {
-      label: "Education",
-      value:
-        "IIT Madras (BS Data Science & Applications) and KIET (B.Tech CSE AI/ML), 2025 - 2029",
     },
   ],
 };
@@ -143,14 +138,74 @@ export const experiences: ExperienceItem[] = [
   },
 ];
 
-export const openSourceContent = {
+export interface OpenSourceBullet {
+  pr: string;
+  url: string;
+  text: string;
+  highlight?: string;
+}
+
+export interface OpenSourceItem {
+  repo: string;
+  meta: string;
+  desc?: string;
+  bullets?: OpenSourceBullet[];
+  link: string;
+  cta: string;
+  secondaryLink?: { label: string; url: string };
+  color: string;
+}
+
+export const openSourceContent: {
+  heading: string;
+  headlineStat: string;
+  featured: OpenSourceItem[];
+  alsoMerged: { label: string; detail: string; link: string }[];
+} = {
   heading: "Open Source Contributions",
-  headlineStat: "16 merged pull requests across 8+ external open-source projects",
+  headlineStat: "13 merged pull requests across 7 external open-source projects",
   featured: [
     {
       repo: "dlang/dmd",
       meta: "D language compiler / 7 merged PRs",
-      desc: "Fixed an internal compiler error from unresolved forward references during aggregate layout (#24220), an x86-64 inline assembler bug validating [RIP+RAX] vs [RAX+RIP] inconsistently (#24137), shared function-type mutation during semantic analysis, backported to v2.113 and v2.114 (#23959), AArch64 host target detection (#23801), extern(C++) super-call recursion on Windows (#23677), unimplemented methods in final interfaces (#23478), and loss of original assert messages under -inline (#24097).",
+      bullets: [
+        {
+          pr: "#23959",
+          url: "https://github.com/dlang/dmd/pull/23959",
+          text: "Avoided mutating shared function types during semantic analysis.",
+          highlight: "Backported to v2.113 & v2.114",
+        },
+        {
+          pr: "#24220",
+          url: "https://github.com/dlang/dmd/pull/24220",
+          text: "Fixed an internal compiler error from unresolved forward references during aggregate layout.",
+        },
+        {
+          pr: "#24137",
+          url: "https://github.com/dlang/dmd/pull/24137",
+          text: "Fixed x86-64 inline assembler rejecting [RIP+RAX] while accepting [RAX+RIP].",
+        },
+        {
+          pr: "#24097",
+          url: "https://github.com/dlang/dmd/pull/24097",
+          text: "Preserved original assert message text under -inline.",
+        },
+        {
+          pr: "#23801",
+          url: "https://github.com/dlang/dmd/pull/23801",
+          text: "Defaulted host target detection to AArch64 on AArch64 hosts.",
+        },
+        {
+          pr: "#23677",
+          url: "https://github.com/dlang/dmd/pull/23677",
+          text: "Fixed extern(C++) interface method super-call recursion on Windows.",
+        },
+        {
+          pr: "#23478",
+          url: "https://github.com/dlang/dmd/pull/23478",
+          text: "Rejected unimplemented methods in final interfaces.",
+        },
+      ],
       link: "https://github.com/dlang/dmd/pulls?q=is%3Apr+author%3AZish19+is%3Amerged",
       cta: "View Merged PRs",
       color: "bg-red",
@@ -158,9 +213,13 @@ export const openSourceContent = {
     {
       repo: "microsoft/terminal",
       meta: "C++ / PR #20360 / 100k+ stars",
-      desc: "Fixed an integer overflow in custom shader time calculation within BackendD3D. Credited in the Windows Terminal v1.26 release notes.",
+      desc: "Fixed an integer overflow in custom shader time calculation within BackendD3D. Credited in the Windows Terminal v1.26.2734.0 release notes.",
       link: "https://github.com/microsoft/terminal/pull/20360",
       cta: "View Pull Request",
+      secondaryLink: {
+        label: "v1.26 Release Notes",
+        url: "https://github.com/microsoft/terminal/releases/tag/v1.26.2734.0",
+      },
       color: "bg-blue",
     },
     {
@@ -213,7 +272,7 @@ export const projects: ProjectItem[] = [
   {
     title: "Voice-RAG (Hindi/English)",
     category: "Python / AI Engineering",
-    desc: "Built a voice-driven, cross-lingual RAG engine over the MSMARCO-XI corpus that returns citation-backed answers at about 99 ms P50 retrieval-plus-generation latency. Whisper speech-to-text, Sentence-Transformers embeddings run CPU-only through an int8-quantized ONNX model, in-memory FAISS search, and Llama 3.1 generation via Groq. A retrieval-confidence gate and a groundedness check refuse to answer when the evidence is weak.",
+    desc: "Built a voice-driven, cross-lingual RAG engine over the MSMARCO-XI corpus that returns citation-backed answers. On the reference setup (Whisper speech-to-text excluded), the hot path measured 98.96 ms P50 (15.62 ms CPU int8-quantized ONNX embedding, 1.00 ms in-memory FAISS search, 81.33 ms Llama 3.1 8B generation via Groq; 120.30 ms P99). A retrieval-confidence gate (threshold 0.35) and a groundedness check refuse to answer when evidence is weak.",
     link: "https://github.com/Zish19/Voice-enabled-RAG",
     stack: [
       "Python",
@@ -264,8 +323,17 @@ export const projects: ProjectItem[] = [
   {
     title: "MultiThreaded HTTP Server",
     category: "C++20 / Systems Programming",
-    desc: "HTTP/1.1 server built from scratch in C++20 on raw Winsock (Windows) and BSD sockets (POSIX), with a custom thread pool, O(1) router, middleware pipeline, keep-alive connections, and an LRU in-memory file cache. Zero-copy parsing with std::string_view; the parser benchmarked at about 2.4M req/s and the router at about 9.6M ops/s. Hardened against path traversal, slowloris, and oversized payloads. Docker (Alpine) image and GitHub Actions CI on Linux and Windows.",
+    desc: "HTTP/1.1 server built from scratch in C++20 on raw Winsock (Windows) and BSD sockets (POSIX), with a custom thread pool, O(1) router, middleware pipeline, keep-alive connections, and an LRU in-memory file cache. Microbenchmarks on an 8-core Ryzen 7 7435HS: zero-copy parser at ~2.38M parses/s (18B request, 100k iters), router dispatch at ~9.61M ops/s, and thread-pool enqueue at ~5.00M tasks/s. Static file cache 10,000-request burst: ~3,538 req/s cold and ~4,798 req/s warm. Hardened against path traversal, slowloris, and oversized payloads, with Docker (Alpine) and GitHub Actions CI on Linux and Windows.",
     link: "https://github.com/Zish19/MultiThreaded-HTTP-Server",
+    stack: [
+      "C++20",
+      "Winsock",
+      "BSD Sockets",
+      "CMake",
+      "CTest",
+      "Docker",
+      "GitHub Actions",
+    ],
     color: "bg-red",
   },
   {
@@ -273,13 +341,23 @@ export const projects: ProjectItem[] = [
     category: "C++20 / Systems Programming",
     desc: "Git-like version control system in C++20 with zero external dependencies: SHA-1 content-addressable object storage, blob/tree/commit serialization, staging index, branches with detached HEAD support, safe checkout that protects untracked files, and a 3-way status engine (working tree vs index vs HEAD).",
     link: "https://github.com/Zish19/git-clone",
+    stack: ["C++20", "CMake"],
     color: "bg-blue",
   },
   {
-    title: "Zero-Knowledge Auth",
+    title: "Passwordless Schnorr Auth",
     category: "Python / Backend Security",
-    desc: "Passwordless challenge-response authentication using Schnorr signature verification over the secp256k1 curve. Redis-backed sessions and one-time login challenges (atomic updates via a Lua script), secure cookie defaults, strict CORS, and protection against user enumeration. Covered by a pytest suite using the FastAPI TestClient.",
+    desc: "Passwordless challenge-response authentication built on the Schnorr identification protocol over the secp256k1 curve, proving possession of a private key without transmitting passwords. Redis-backed sessions and one-time login challenges (atomic updates via a Lua script), secure cookie defaults, strict CORS, and protection against user enumeration. Covered by a pytest suite using the FastAPI TestClient.",
     link: "https://github.com/Zish19/Auth-project",
+    stack: [
+      "Python",
+      "FastAPI",
+      "Redis",
+      "Lua",
+      "secp256k1",
+      "Next.js",
+      "pytest",
+    ],
     color: "bg-teal",
   },
 ];
@@ -355,7 +433,7 @@ export const certifications = [
   {
     title: "AWS Academy Graduate: Cloud Foundations",
     issuer: "AWS Training and Certification",
-    date: "2026",
+    date: "Aug 2026",
     verifyUrl:
       "https://www.credly.com/badges/0d0155f1-61ea-4872-a308-26267c1bca43",
   },
@@ -368,6 +446,6 @@ export const achievements = [
   },
   {
     label: "Credited in Microsoft Windows Terminal v1.26 release notes",
-    href: "https://github.com/microsoft/terminal/pull/20360",
+    href: "https://github.com/microsoft/terminal/releases/tag/v1.26.2734.0",
   },
 ];
